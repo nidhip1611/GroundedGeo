@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use GroundedGeo, please cite it."
-title: "GroundedGeo: A Benchmark for Citation-Grounded Geographic QA"
+title: "GroundedGeo: A Research Prototype for Citation-Grounded Geographic QA (preliminary)"
 version: 1.0.0
 doi: 10.5281/zenodo.18142378
 date-released: 2025-01-03
@@ -18,4 +18,4 @@ keywords:
   - citations
   - geography
   - question-answering
-abstract: "GroundedGeo is a research-grade benchmark for evaluating RAG systems on location-based queries with verifiable citations, freshness awareness, and conflict handling. Contains 200 queries across 5 hard-case buckets."
+abstract: "GroundedGeo is a preliminary research prototype for studying citation grounding, conflicting evidence, information freshness and ambiguity in geographic question answering. It contains 200 queries across 5 hard-case buckets. See CORRECTION.md: previously reported performance figures are not validated model evaluation results."

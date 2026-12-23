@@ -1,15 +1,12 @@
-# GroundedGeo: A Benchmark for Citation-Grounded Geographic QA
+# GroundedGeo: A Research Prototype for Citation-Grounded Geographic QA
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.18142378.svg)](https://doi.org/10.5281/zenodo.18142378)
 [![Dataset on HuggingFace](https://img.shields.io/badge/🤗-Dataset-yellow)](https://huggingface.co/datasets/nidhipandya/GroundedGeo)
 [![License: CC BY 4.0](https://img.shields.io/badge/License-CC%20BY%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/)
 
-**GroundedGeo** is a research-grade benchmark for evaluating RAG systems on location-based queries with **verifiable citations**, **freshness awareness**, and **conflict handling**.
+> **Correction notice — December 23, 2026.** A review of the GroundedGeo research artifacts identified inconsistencies between the experimental methods described in the manuscript and the released code, data and evaluation outputs. The released baseline predictions are scripted simulations rather than documented GPT-4 experiments, some community-source evidence uses synthetic placeholders, and the released artifacts do not independently substantiate the previously reported performance figures. Those figures should not be interpreted or cited as validated model evaluation results. GroundedGeo is a preliminary research prototype; see [CORRECTION.md](CORRECTION.md) for details. The original files and history are preserved unchanged.
 
-## 🎯 Key Findings (Frozen Test Split)
-
-> Naïve RAG reaches **79.2%** accuracy but fails on **conflicting sources** (**11.1% conflict-handled**).  
-> Adding **official-source ranking** improves overall accuracy to **94.3%** and raises conflict handling to **100%**.
+**GroundedGeo** is a preliminary research prototype for studying citation grounding, conflicting evidence, information freshness and ambiguity in geographic question answering. It includes a 200-query dataset, structured evidence annotations and a behavioral evaluation framework. The dataset and evaluation methodology require further validation.
 
 ## 📊 Dataset Overview
 
@@ -19,7 +16,7 @@
 | Dev / Test split | 147 / 53 |
 | Hard-case buckets | 5 (40 each) |
 | Multi-source queries | 85 |
-| Queries with evidence | 200 (100%) |
+| Queries with evidence annotations | 200 (some community-source URLs are synthetic placeholders) |
 
 ### Five Hard-Case Buckets
 
@@ -62,27 +59,9 @@ ds = load_dataset("nidhip1611/groundedgeo", data_files="groundedgeo_v1.0.jsonl")
 print(ds)
 ```
 
-## 📈 Benchmark Results
+## 📈 Results
 
-### Overall Accuracy
-
-| System | Dev | Test (Frozen) |
-|--------|-----|---------------|
-| Closed-Book LLM | 18.4% | 17.0% |
-| Naïve RAG | 81.6% | 79.2% |
-| **Official-First RAG** | **98.6%** | **94.3%** |
-| Freshness-Filter RAG | 81.6% | 79.2% |
-| Conflict-Aware RAG | 98.0% | 92.5% |
-
-### Bucket-Specific Metrics (Test Split)
-
-| System | Boundary Accuracy | Clarification Asked | Overlap Accuracy | Freshness Compliant | Conflict Handled |
-|--------|-------------------|---------------------|------------------|---------------------|------------------|
-| Closed-Book LLM | 25.0% | 45.5% | 0.0% | 0.0% | 11.1% |
-| Naïve RAG | 100.0% | 100.0% | 72.7% | 0.0% | 11.1% |
-| **Official-First RAG** | 100.0% | 100.0% | 72.7% | 100.0% | **100.0%** |
-| Freshness-Filter RAG | 100.0% | 100.0% | 72.7% | 100.0% | 11.1% |
-| Conflict-Aware RAG | 100.0% | 100.0% | 72.7% | 100.0% | 88.9% |
+No validated model evaluation results are currently available. The files in `eval_results/` are retained for transparency: the prediction files are outputs of scripted simulated baselines, and the provenance of the aggregate figures has not been established. They should not be treated as model evaluation results. See [CORRECTION.md](CORRECTION.md).
 
 ## 📁 Repository Structure
 ```
@@ -94,7 +73,8 @@ GroundedGeo/
 ├── eval/
 │   ├── harness.py
 │   └── __init__.py
-├── eval_results/
+├── eval_results/            # retained for transparency; not validated results
+│   ├── *_predictions.jsonl  # scripted simulated baselines
 │   ├── final_results.json
 │   ├── error_analysis.json
 │   ├── aggregate_metrics.json
@@ -102,6 +82,7 @@ GroundedGeo/
 │   ├── paper.tex
 │   └── paper_tables.tex
 ├── requirements.txt
+├── CORRECTION.md
 ├── LICENSE
 ├── CONTRIBUTING.md
 └── README.md
@@ -122,7 +103,7 @@ Each query contains:
     {
       "doc_id": "tiger_36061",
       "url": "https://www.census.gov/geo/...",
-      "source_type": "official",
+      "source_type": "gis",
       "passage_text": "TIGER/Line 2024: point intersects New York County...",
       "span_start": 42,
       "span_end": 65,
@@ -139,6 +120,8 @@ Each query contains:
 
 ## 🏃 Running Evaluation
 ```python
+# eval/harness.py is a minimal loader/scoring skeleton; baseline systems and the
+# full metric implementations described in the original manuscript are not included.
 from eval.harness import EvalRunner
 
 runner = EvalRunner(dataset_path="data/groundedgeo_v1.0.json")
@@ -149,7 +132,7 @@ print(f"Loaded {len(runner.queries)} queries")
 ```bibtex
 @dataset{pandya2025groundedgeo,
   author    = {Pandya, Nidhi},
-  title     = {GroundedGeo: A Benchmark for Citation-Grounded Geographic QA},
+  title     = {GroundedGeo: A Research Prototype for Citation-Grounded Geographic QA (preliminary)},
   publisher = {Zenodo},
   year      = {2026},
   doi       = {10.5281/zenodo.18142378},
@@ -179,8 +162,8 @@ print(f"Loaded {len(runner.queries)} queries")
 ## Related Projects
 
 - [BoundaryBench](https://github.com/nidhip1611/BoundaryBench) — LLM geospatial boundary diagnosis
-- [GroundedGeo](https://github.com/nidhip1611/GroundedGeo) — RAG citation grounding benchmark
+- [GroundedGeo](https://github.com/nidhip1611/GroundedGeo) — RAG citation grounding research prototype (under correction)
 - [NewsScope](https://github.com/nidhip1611/NewsScope) — Cross-domain news verification
 
 ## Releases
-- v1.0.0 — initial dataset + frozen test results (Zenodo DOI: …)
+- v1.0.0 — preliminary dataset and simulated baseline outputs (Zenodo DOI: 10.5281/zenodo.18142378; v2: 10.5281/zenodo.18176921). Both records carry a correction notice dated December 23, 2026.

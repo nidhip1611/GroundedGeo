@@ -10,7 +10,7 @@ authors:
     affiliation: Pace University
 license: CC-BY-4.0
 repository-code: "https://github.com/nidhip1611/GroundedGeo"
-url: "https://huggingface.co/datasets/nidhip1611/groundedgeo"
+url: "https://huggingface.co/datasets/nidhipandya/GroundedGeo"
 keywords:
   - rag
   - retrieval-augmented-generation

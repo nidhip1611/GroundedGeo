@@ -55,7 +55,7 @@ test = [q for q in queries if q["split"] == "test"]
 ```python
 from datasets import load_dataset
 
-ds = load_dataset("nidhip1611/groundedgeo", data_files="groundedgeo_v1.0.jsonl")
+ds = load_dataset("nidhipandya/GroundedGeo", data_files="groundedgeo_v1.0.jsonl")
 print(ds)
 ```
 
